@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 80 20% 98%;
+    --foreground: 217 33% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 17%;
+    --primary: 85 44% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 26% 94%;
+    --secondary-foreground: 85 44% 24%;
+    --muted: 80 20% 95%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 41 74% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 85 18% 88%;
+    --input: 85 18% 88%;
+    --ring: 85 44% 29%;
+    --chart-1: 85 44% 29%;
+    --chart-2: 41 74% 45%;
+    --chart-3: 160 30% 45%;
+    --chart-4: 210 40% 55%;
+    --chart-5: 20 60% 55%;
+    --radius: 0.85rem;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-bengali: "Hind Siliguri", "Noto Sans Bengali", ui-sans-serif, sans-serif;
+    --font-serif-bengali: "Noto Serif Bengali", "Hind Siliguri", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 80 20% 98%;
+    --sidebar-foreground: 217 33% 17%;
+    --sidebar-primary: 85 44% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 80 26% 94%;
+    --sidebar-accent-foreground: 85 44% 24%;
+    --sidebar-border: 85 18% 88%;
+    --sidebar-ring: 85 44% 29%;
+  }
+
+  .dark {
+    --background: 80 20% 98%;
+    --foreground: 217 33% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 33% 17%;
+    --primary: 85 44% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 26% 94%;
+    --secondary-foreground: 85 44% 24%;
+    --muted: 80 20% 95%;
+    --muted-foreground: 215 15% 42%;
+    --accent: 41 74% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 85 18% 88%;
+    --input: 85 18% 88%;
+    --ring: 85 44% 29%;
+    --sidebar-background: 80 20% 98%;
+    --sidebar-foreground: 217 33% 17%;
+    --sidebar-primary: 85 44% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 80 26% 94%;
+    --sidebar-accent-foreground: 85 44% 24%;
+    --sidebar-border: 85 18% 88%;
+    --sidebar-ring: 85 44% 29%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .rail-line {
+    height: 2px;
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(var(--border)) 0 22px,
+      transparent 22px 34px
+    );
+  }
+
+  .soft-card {
+    @apply rounded-2xl border border-border bg-card;
+  }
+}
