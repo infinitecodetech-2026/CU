@@ -31,7 +31,7 @@ export default defineConfig({
       optimizeDeps: { include: PREBUNDLE },
       // Source maps for the Worker only, never served: they let Base44 point an error's stack at the app's own
       // files. Without the sources, so the app's code isn't copied into them. The browser build gets none.
-      build: { sourcemap: true, rolldownOptions: { output: { sourcemapExcludeSources: true } } },
+      build: { sourcemap: true, rolldownOptions: { external: ["cloudflare:workers"], output: { sourcemapExcludeSources: true } } },
     },
   },
   plugins: [
@@ -42,8 +42,7 @@ export default defineConfig({
       visualEditAgent: true,
     }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
-    tanstackStart({ srcDirectory: "src" }),
+    tanstackStart({ srcDirectory: "src", spa: { enabled: true } }),
     react(),
   ],
 });
